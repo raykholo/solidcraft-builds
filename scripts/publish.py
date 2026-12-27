@@ -27,6 +27,8 @@ DOWNLOADS = [
      "`chmod +x solidcraft-linux-x86_64.AppImage` and run it. Needs glibc 2.35 or newer."),
     ("solidcraft-linux-x86_64.tar.gz", "Linux x86_64",
      "Extract it and run `bin/solidcraft` in the folder it makes."),
+    ("solidcraft-cli-linux-x86_64.tar.gz", "Linux x86_64",
+     "The command-line tool alone. Extract it and run `solidcraft-cli` in the folder it makes."),
     ("solidcraft-windows-x64-portable.zip", "Windows x64",
      "Extract it and run `solidcraft.exe`. Unsigned: in the SmartScreen box choose More info, then Run anyway."),
     ("SolidCraft-windows-x64.exe", "Windows x64",

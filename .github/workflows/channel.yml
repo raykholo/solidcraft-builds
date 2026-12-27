@@ -64,7 +64,13 @@ jobs:
         run: src/packaging/linux/package.sh --formats "appimage tar"
       - name: Check
         run: |
-          tar -tzf src/dist/release/*.tar.gz | grep -E '/bin/solidcraft$'
+          # Two archives: the app and the CLI alone. tar reads one at a time.
+          for archive in src/dist/release/solidcraft-cli-*.tar.gz; do
+            tar -tzf "$archive" | grep -E '/?solidcraft-cli$'
+          done
+          for archive in src/dist/release/solidcraft-[0-9]*.tar.gz; do
+            tar -tzf "$archive" | grep -E '/bin/solidcraft$'
+          done
           for appimage in src/dist/release/*.AppImage; do
             chmod +x "$appimage"
             APPIMAGE_EXTRACT_AND_RUN=1 "$appimage" --version
